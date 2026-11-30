@@ -1,0 +1,131 @@
+{{- define "main" -}}
+
+<section class="hero-card">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-logo-wrap">
+      <img src="{{ "img/logo.png" | relURL }}" alt="LAMDA-effML Logo" class="hero-logo">
+    </div>
+    <div class="hero-copy">
+      <div class="hero-eyebrow">LAMDA Group · Nanjing University</div>
+      <h1 class="hero-title">LAMDA-effML</h1>
+      <p class="hero-desc">
+        Efficient Machine Learning team within the LAMDA Group at Nanjing University,
+        exploring efficient LLMs, speculative decoding, reinforcement learning, and AI infrastructure.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">Efficient LLMs</span>
+        <span class="hero-tag">Speculative Decoding</span>
+        <span class="hero-tag">Reinforcement Learning</span>
+        <span class="hero-tag">AI Infra</span>
+      </div>
+      <div class="hero-actions">
+        <a href="{{ "/blogs/" | relURL }}" class="btn-primary">
+          Explore Research Blogs
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="https://github.com/LAMDA-effML" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+          GitHub Organization
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Latest Research Blogs</h2>
+      <p class="section-subtitle">Technical deep-dives, research notes, and release posts</p>
+    </div>
+    <a href="{{ "/blogs/" | relURL }}" class="section-link">View all →</a>
+  </div>
+
+  {{- $pages := where .Site.RegularPages "Type" "in" (slice "blogs") -}}
+  {{- if gt (len $pages) 0 -}}
+  <div class="posts-list">
+    {{- range first 6 $pages -}}
+    {{- $post := . -}}
+    <article class="post-preview">
+      {{- with $post.Params.cover.image -}}
+      {{- $coverURL := partial "cover-url.html" (dict "page" $post "image" .) -}}
+      <div class="post-image">
+        <a href="{{ $post.Params.redirect_url | default $post.Permalink }}">
+          <img src="{{ $coverURL }}" alt="{{ $post.Params.cover.alt | default $post.Title }}">
+        </a>
+      </div>
+      {{- end -}}
+      <div class="post-details">
+        <div class="post-meta-row">
+          <time datetime="{{ $post.Date }}">{{ $post.Date.Format "Jan 2, 2006" }}</time>
+          {{- if $post.ReadingTime -}}
+          <span class="meta-dot">·</span>
+          <span>{{ $post.ReadingTime }} min read</span>
+          {{- end -}}
+        </div>
+        <h3>
+          <a href="{{ $post.Params.redirect_url | default $post.Permalink }}">{{ $post.Title }}</a>
+        </h3>
+        {{- if $post.Params.author -}}
+        <p class="post-author">{{ $post.Params.author }}</p>
+        {{- else if $post.Params.authors -}}
+        <p class="post-author">{{ delimit $post.Params.authors ", " }}</p>
+        {{- end -}}
+        {{- with $post.Params.summary -}}
+        <p class="post-summary">{{ . | markdownify }}</p>
+        {{- else -}}
+        <p class="post-summary">{{ $post.Summary | plainify }}</p>
+        {{- end -}}
+        <a class="post-read-more" href="{{ $post.Params.redirect_url | default $post.Permalink }}">
+          Read article →
+        </a>
+      </div>
+    </article>
+    {{- end -}}
+  </div>
+  {{- else -}}
+  <p class="empty-hint">No blog posts yet. Stay tuned!</p>
+  {{- end -}}
+</section>
+
+<section class="home-section">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Open-Source Highlights</h2>
+      <p class="section-subtitle">Selected projects and research artifacts from our group</p>
+    </div>
+    <a href="https://github.com/LAMDA-effML" target="_blank" rel="noopener noreferrer" class="section-link">All repositories →</a>
+  </div>
+
+  <div class="projects-grid">
+    <a class="project-card" href="https://github.com/LAMDA-effML/OnlineSPEC" target="_blank" rel="noopener noreferrer">
+      <div class="project-top">
+        <span class="project-badge">ICML 2026</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <h3 class="project-name">OnlineSPEC</h3>
+      <p class="project-desc">When Drafts Evolve: Speculative Decoding Meets Online Learning.</p>
+    </a>
+
+    <a class="project-card" href="https://github.com/LAMDA-effML/AdaFlash" target="_blank" rel="noopener noreferrer">
+      <div class="project-top">
+        <span class="project-badge project-badge-warm">COLMW '26 Spotlight</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <h3 class="project-name">AdaFlash</h3>
+      <p class="project-desc">Adaptive Speculative Decoding via On-Policy Distilled Diffusion Drafters.</p>
+    </a>
+
+    <a class="project-card" href="https://github.com/LAMDA-effML/Awesome-Parallel-Decoding" target="_blank" rel="noopener noreferrer">
+      <div class="project-top">
+        <span class="project-badge">Survey</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <h3 class="project-name">Awesome-Parallel-Decoding</h3>
+      <p class="project-desc">A systematic survey of parallel decoding for LLMs, covering speculative decoding and diffusion LLMs.</p>
+    </a>
+  </div>
+</section>
+
+{{- end -}}

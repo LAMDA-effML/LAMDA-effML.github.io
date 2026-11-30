@@ -29,7 +29,7 @@
   {{- with ($scratch.Get "meta") }}
   <span>{{- delimit . "&nbsp;·&nbsp;" | safeHTML -}}</span>
   {{- end -}}
-  <span style="flex-basis: 100%;">{{- $author | safeHTML -}}</span>
+  <span class="post-meta-author">{{- $author | safeHTML -}}</span>
 {{- else -}}
   {{- with $author }}
   {{- $scratch.Add "meta" (slice .) }}

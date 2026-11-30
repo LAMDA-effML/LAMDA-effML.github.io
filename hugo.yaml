@@ -48,8 +48,19 @@ params:
   author: 'LAMDA-effML'
   mainSections:
     - blogs
+  images:
+    - 'img/logo.png'
+  label:
+    text: 'LAMDA-effML'
+    icon: '/img/logo.png'
+    iconHeight: 32
+  assets:
+    favicon: '/favicon-32x32.png'
+    favicon16x16: '/favicon-16x16.png'
+    favicon32x32: '/favicon-32x32.png'
+    apple_touch_icon: '/apple-touch-icon.png'
   math: true
-  defaultTheme: auto
+  defaultTheme: light
   ShowReadingTime: true
   ShowShareButtons: false
   ShowPostNavLinks: true
@@ -61,12 +72,6 @@ params:
   ShowToc: true
   TocOpen: false
   hideFooter: false
-  homeInfoParams:
-    Title: 'LAMDA-effML'
-    Content: 'Efficient ML team within LAMDA Group at Nanjing University, focusing on efficient LLMs, speculative decoding, RL, and AI infra.'
-  socialIcons:
-    - name: github
-      url: 'https://github.com/LAMDA-effML'
 
 menu:
   main:

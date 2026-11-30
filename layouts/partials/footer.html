@@ -1,0 +1,131 @@
+{{- if not (.Param "hideFooter") }}
+<footer class="footer custom-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="{{ "img/logo.png" | relURL }}" alt="LAMDA-effML" class="footer-logo">
+      <span>&copy; {{ now.Year }} <strong>LAMDA-effML</strong> · LAMDA Group, Nanjing University</span>
+    </div>
+    <div class="footer-links">
+      <a href="{{ "/blogs/" | relURL }}">Blogs</a>
+      <a href="{{ "/about/" | relURL }}">About</a>
+      <a href="https://github.com/LAMDA-effML" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="{{ "/index.xml" | relURL }}">RSS</a>
+    </div>
+  </div>
+</footer>
+{{- end }}
+
+{{- if (not site.Params.disableScrollToTop) }}
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link hidden" id="top-link" accesskey="g">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+    <path d="M12 6H0l6-6z" />
+  </svg>
+</a>
+{{- end }}
+
+{{- partial "extend_footer.html" . }}
+
+<script>
+  let menu = document.getElementById('menu');
+  if (menu) {
+    const scrollPosition = localStorage.getItem("menu-scroll-position");
+    if (scrollPosition) {
+      menu.scrollLeft = parseInt(scrollPosition, 10);
+    }
+    menu.onscroll = function () {
+      localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+    }
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", function (e) {
+      e.preventDefault();
+      var id = this.getAttribute("href").substr(1);
+      const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+      if (!target) return;
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        target.scrollIntoView({ behavior: "smooth" });
+      } else {
+        target.scrollIntoView();
+      }
+      if (id === "top") {
+        history.replaceState(null, null, " ");
+      } else {
+        history.pushState(null, null, `#${id}`);
+      }
+    });
+  });
+
+  var toplink = document.getElementById("top-link");
+  if (toplink) {
+    var scrollTicking = false;
+    window.addEventListener("scroll", function () {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(function () {
+        const shown = document.body.scrollTop > 600 || document.documentElement.scrollTop > 600;
+        toplink.classList.toggle("hidden", !shown);
+        scrollTicking = false;
+      });
+    }, { passive: true });
+  }
+
+  var themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const html = document.querySelector("html");
+      if (html.dataset.theme === "dark") {
+        html.dataset.theme = 'light';
+        localStorage.setItem("pref-theme", 'light');
+      } else {
+        html.dataset.theme = 'dark';
+        localStorage.setItem("pref-theme", 'dark');
+      }
+    });
+  }
+</script>
+
+{{- if (and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") (.Param "ShowCodeCopyButtons")) }}
+<script>
+  document.querySelectorAll('pre > code').forEach((codeblock) => {
+    const container = codeblock.parentNode.parentNode;
+    const copybutton = document.createElement('button');
+    copybutton.classList.add('copy-code');
+    copybutton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
+
+    function copyingDone() {
+      copybutton.innerHTML = '{{- i18n "code_copied" | default "copied!" }}';
+      setTimeout(() => {
+        copybutton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
+      }, 2000);
+    }
+
+    copybutton.addEventListener('click', () => {
+      if ('clipboard' in navigator) {
+        navigator.clipboard.writeText(codeblock.textContent);
+        copyingDone();
+        return;
+      }
+      const range = document.createRange();
+      range.selectNodeContents(codeblock);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try {
+        document.execCommand('copy');
+        copyingDone();
+      } catch (e) {}
+      selection.removeRange(range);
+    });
+
+    if (container.classList.contains("highlight")) {
+      container.appendChild(copybutton);
+    } else if (container.parentNode.firstChild == container) {
+    } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+      codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+    } else {
+      codeblock.parentNode.appendChild(copybutton);
+    }
+  });
+</script>
+{{- end }}

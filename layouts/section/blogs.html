@@ -1,7 +1,7 @@
 {{- define "main" -}}
 
 {{- if not .IsHome | and .Title -}}
-<header class="page-header">
+<header class="page-header blogs-page-header">
   {{- partial "breadcrumbs.html" . -}}
   <h1>{{ .Title }}</h1>
   {{- if .Description -}}
@@ -25,10 +25,16 @@
     </div>
     {{- end -}}
     <div class="post-details">
-      <h2>
+      <div class="post-meta-row">
+        <time datetime="{{ $post.Date }}">{{ $post.Date.Format "Jan 2, 2006" }}</time>
+        {{- if $post.ReadingTime -}}
+        <span class="meta-dot">·</span>
+        <span>{{ $post.ReadingTime }} min read</span>
+        {{- end -}}
+      </div>
+      <h3>
         <a href="{{ $post.Params.redirect_url | default $post.Permalink }}">{{ $post.Title }}</a>
-      </h2>
-      <time datetime="{{ $post.Date }}">{{ $post.Date.Format "January 2, 2006" }}</time>
+      </h3>
       {{- if $post.Params.author -}}
       <p class="post-author">{{ $post.Params.author }}</p>
       {{- else if $post.Params.authors -}}
@@ -39,6 +45,9 @@
       {{- else -}}
       <p class="post-summary">{{ $post.Summary | plainify }}</p>
       {{- end -}}
+      <a class="post-read-more" href="{{ $post.Params.redirect_url | default $post.Permalink }}">
+        Read article →
+      </a>
     </div>
   </article>
   {{- end -}}
