@@ -1,0 +1,31 @@
+<div class="badge-container">
+  {{- if .Get "github" -}}
+  <a href="https://github.com/{{ .Get "github" }}" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/github/stars/{{ .Get "github" }}?style=social" alt="GitHub stars">
+  </a>
+  {{- end -}}
+
+  {{- if .Get "arxiv-index" -}}
+  <a href="https://arxiv.org/abs/{{ .Get "arxiv-index" }}" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/arXiv-{{ .Get "arxiv-index" }}-b31b1b.svg?style=flat" alt="arXiv">
+  </a>
+  {{- end -}}
+
+  {{- if .Get "huggingface" -}}
+  <a href="{{ .Get "huggingface" }}" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/HuggingFace-Models-ffd21e.svg?style=flat" alt="HuggingFace">
+  </a>
+  {{- end -}}
+
+  {{- if .Get "demo" -}}
+  <a href="{{ .Get "demo" }}" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Demo-Online-2ea44f.svg?style=flat" alt="Demo">
+  </a>
+  {{- end -}}
+
+  {{- if .Get "x" -}}
+  <a href="{{ .Get "x" }}" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/X-Post-000000?style=flat&logo=x&logoColor=white" alt="X post">
+  </a>
+  {{- end -}}
+</div>

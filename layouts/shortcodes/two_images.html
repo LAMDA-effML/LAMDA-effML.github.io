@@ -1,0 +1,11 @@
+{{- $w1 := .Get "width1" | default "48%" -}}
+{{- $w2 := .Get "width2" | default "48%" -}}
+<figure class="academic-figure">
+  <div class="two-images-row">
+    <img src="{{ .Get "src1" }}" alt="{{ .Get "alt1" }}" style="width: {{ $w1 }}; height: auto;">
+    <img src="{{ .Get "src2" }}" alt="{{ .Get "alt2" }}" style="width: {{ $w2 }}; height: auto;">
+  </div>
+  {{- with .Get "title" -}}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end -}}
+</figure>

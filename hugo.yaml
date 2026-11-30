@@ -1,0 +1,88 @@
+baseURL: 'https://lamda-effml.github.io/'
+locale: en-US
+title: 'LAMDA-effML'
+theme: 'PaperMod'
+
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+
+pagination:
+  pagerSize: 20
+
+markup:
+  goldmark:
+    extensions:
+      passthrough:
+        delimiters:
+          block:
+            - - '\['
+              - '\]'
+            - - '$$'
+              - '$$'
+          inline:
+            - - '\('
+              - '\)'
+            - - '$'
+              - '$'
+        enable: true
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+params:
+  env: production
+  title: 'LAMDA-effML'
+  description: 'Efficient ML team within LAMDA Group at Nanjing University, focusing on efficient LLMs, speculative decoding, RL, and AI infra.'
+  keywords:
+    - 'LAMDA-effML'
+    - 'LAMDA'
+    - 'Nanjing University'
+    - 'Efficient ML'
+    - 'Efficient LLMs'
+    - 'Speculative Decoding'
+    - 'Reinforcement Learning'
+    - 'AI Infra'
+  author: 'LAMDA-effML'
+  mainSections:
+    - blogs
+  math: true
+  defaultTheme: auto
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: false
+  ShowRssButtonInSectionTermList: true
+  UseHugoToc: true
+  ShowToc: true
+  TocOpen: false
+  hideFooter: false
+  homeInfoParams:
+    Title: 'LAMDA-effML'
+    Content: 'Efficient ML team within LAMDA Group at Nanjing University, focusing on efficient LLMs, speculative decoding, RL, and AI infra.'
+  socialIcons:
+    - name: github
+      url: 'https://github.com/LAMDA-effML'
+
+menu:
+  main:
+    - identifier: home
+      name: Home
+      url: /
+      weight: 10
+    - identifier: blogs
+      name: Blogs
+      url: /blogs/
+      weight: 20
+    - identifier: about
+      name: About
+      url: /about/
+      weight: 30
+    - identifier: github
+      name: GitHub
+      url: 'https://github.com/LAMDA-effML'
+      weight: 40
