@@ -6,7 +6,7 @@ summary = "SpecRUA accelerates robot-use agents with speculation: it runs read-o
 draft = false
 
 [cover]
-image = "/blogs/specrua/specrua_fig.png"
+image = "/blogs/specrua/specrua_fig.jpg"
 alt = "SpecRUA: Speculative Robot-Use Agents"
 
 [build]
