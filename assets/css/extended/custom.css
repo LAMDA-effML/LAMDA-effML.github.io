@@ -467,6 +467,7 @@ code, pre {
 
 .news-date {
     flex-shrink: 0;
+    min-width: 110px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.85rem;
     font-weight: 600;
