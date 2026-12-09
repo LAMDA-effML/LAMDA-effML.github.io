@@ -6,7 +6,7 @@ Built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adit
 
 ## Local Development
 
-1. Install [Hugo Extended](https://gohugo.io/installation/) (v0.123+ recommended):
+1. Install [Hugo Extended](https://gohugo.io/installation/) (v0.158+ required by PaperMod; CI uses v0.170.1):
    ```bash
    brew install hugo
    ```
@@ -39,3 +39,16 @@ Built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adit
    - `{{< justify >}} ... {{< /justify >}}` and `{{< center >}} ... {{< /center >}}`
 4. Set `draft = false` in the front matter when ready to publish.
 5. Push to the `main` branch (or merge a PR into `main`). GitHub Actions automatically builds and deploys the site to GitHub Pages.
+
+## Publishing a Standalone HTML Post
+
+A self-contained HTML page (e.g. a custom interactive blog) can be served as-is, bypassing Hugo's Markdown rendering. Example: `/blogs/specrua/`.
+
+1. Put the page and every file it references under `static/blogs/<slug>/`, with the page renamed to `index.html`. Files in `static/` are copied verbatim (no templates, no minification). Avoid CDN-only dependencies so the page works from mainland China; vendor them under `static/blogs/<slug>/vendor/` instead.
+2. Create a listing entry `content/blogs/<slug>/index.md` with front matter only (`title`, `date`, `authors`, `summary`, `cover.image = "/blogs/<slug>/cover.png"`) plus:
+   ```toml
+   [build]
+   render = "link"
+   ```
+   The entry then shows up on the home page, the blog list, RSS and the sitemap, linking to `/blogs/<slug>/`, while Hugo does not render a page that would overwrite the static `index.html`.
+3. Keep working files (drafts, PDFs, screenshots) out of `content/` and `static/`; `_drafts/` is git-ignored for this purpose.
