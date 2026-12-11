@@ -23,6 +23,8 @@ a:hover{color:#FFFFFF}
 ::selection{background:#FFC21A;color:#0A0A09}
 var{font-family:'STIX Two Text',Georgia,serif;font-style:italic;font-size:1.08em}
 sub,sup{font-size:0.68em;line-height:0}
+.stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script src="./video-sync.js"></script>
 <link rel="icon" type="image/svg+xml" href="./assets/specrua-logo.svg">
@@ -40,37 +42,34 @@ sub,sup{font-size:0.68em;line-height:0}
     </div>
     <div ref="{{ progRef }}" style="position:absolute;left:0;bottom:-1px;height:2px;width:0%;background:#FFC21A;box-shadow:0 0 10px #FFC21A"></div>
   </nav>
-  <section id="intro" data-screen-label="Figure 1" style="max-width:1240px;margin:0 auto;padding:12px clamp(14px,4vw,24px) 0;display:flex;flex-direction:column;gap:0">
-    <div>{{ intro }}</div>
-
-  </section>
   <header id="top" style="position:relative;overflow:hidden">
     <canvas ref="{{ canvasRef }}" style="position:absolute;left:0;top:0;width:100%;height:100%;display:block"></canvas>
     <div style="position:relative;max-width:1120px;margin:0 auto;padding:22px clamp(14px,4vw,24px) 8px;display:flex;flex-direction:column;gap:14px">
-      
-      <div style="display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 24px">
-        <h1 style="margin:0;line-height:0"><img src="./assets/specrua-logo.svg" alt="SpecRUA" style="height:clamp(44px,7.6vw,99px);width:auto;display:block"></h1>
-        <p style="margin:0 0 0.35em;font-family:'Saira',sans-serif;font-weight:500;font-size:clamp(20px,2.4vw,26px);line-height:1.2;color:#F4F2EC">Speculative Robot-Use Agents</p>
-      </div>
-      
-      
-      <div style="display:flex;flex-direction:column;gap:14px;padding-top:6px">
-        <div style="display:flex;flex-direction:column;gap:4px">
-          <div style="font-size:15px;line-height:1.6;color:#EDEAE2">Yu-Yang Qian<sup style="color:#FFC21A">1</sup> · Xinghao Xie<sup style="color:#FFC21A">1</sup> · Yuanbo Yang<sup style="color:#FFC21A">2</sup> · Lanxiang Hu<sup style="color:#FFC21A">2</sup> · Shaoxiong Duan<sup style="color:#FFC21A">2</sup> · Hao Zhang<sup style="color:#FFC21A">2</sup> · Peng Zhao<sup style="color:#FFC21A">1</sup></div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.6;color:#8F8C83"><sup>1</sup>Nanjing University · <sup>2</sup>UC San Diego</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 32px">
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <div style="display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 24px">
+            <h1 style="margin:0;line-height:0"><img src="./assets/specrua-logo.svg" alt="SpecRUA" style="height:clamp(44px,7.6vw,99px);width:auto;display:block"></h1>
+            <p style="margin:0 0 0.35em;font-family:'Saira',sans-serif;font-weight:500;font-size:clamp(20px,2.4vw,26px);line-height:1.2;color:#F4F2EC">Speculative Robot-Use Agents</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;padding-top:6px">
+            <div style="font-size:15px;line-height:1.6;color:#EDEAE2">Yu-Yang Qian<sup style="color:#FFC21A">1</sup> · Xinghao Xie<sup style="color:#FFC21A">1</sup> · Yuanbo Yang<sup style="color:#FFC21A">2</sup> · Lanxiang Hu<sup style="color:#FFC21A">2</sup> · Shaoxiong Duan<sup style="color:#FFC21A">2</sup> · Hao Zhang<sup style="color:#FFC21A">2</sup> · Peng Zhao<sup style="color:#FFC21A">1</sup></div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.6;color:#8F8C83"><sup>1</sup>Nanjing University · <sup>2</sup>UC San Diego</div>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0">
           <a href="https://arxiv.org/abs/2612.14929" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:#FFC21A;color:#0A0A09;font-weight:700;font-size:13px;font-family:'JetBrains Mono',monospace;white-space:nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M8 13h8"></path><path d="M8 17h6"></path></svg>PAPER ↗</a>
           <a href="https://github.com/LAMDA-effML/SpecRUA" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid rgba(255,255,255,0.25);color:#EDEAE2;font-size:13px;font-family:'JetBrains Mono',monospace"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" style="flex-shrink:0"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>CODE</a>
         </div>
       </div>
-      <p style="margin:72px 0 0;font-size:18px;line-height:1.6;color:#C4C1B8;text-wrap:pretty">SpecRUA accelerates robot-use agents with <b style="color:#FFC21A;font-weight:600">speculation</b>: <b style="color:#F4F2EC;font-weight:600">read-only speculation</b> executes the tool calls the LLM is likely to need while it is still reasoning, and <b style="color:#F4F2EC;font-weight:600">action speculation</b> prepares the follow-up queries while the robot moves. This increases parallelism and reduces end-to-end latency, while every physical action is still committed by the LLM.</p>
+      <p style="margin:24px 0 0;font-size:18px;line-height:1.6;color:#C4C1B8;text-wrap:pretty">SpecRUA accelerates robot-use agents with <b style="color:#FFC21A;font-weight:600">speculation</b>: <b style="color:#F4F2EC;font-weight:600">read-only speculation</b> executes the tool calls the LLM is likely to need while it is still reasoning, and <b style="color:#F4F2EC;font-weight:600">action speculation</b> prepares the follow-up queries while the robot moves. This increases parallelism and reduces end-to-end latency, while every physical action is still committed by the LLM.</p>
+      <div data-reveal="1" class="stat-grid" style="margin-top:10px;display:grid;gap:1px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.08)"><div style="background:#0A0A09;padding:18px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Saira',sans-serif;font-weight:800;font-style:italic;font-size:clamp(28px,7.5vw,38px);line-height:1;white-space:nowrap;color:#FFC21A">−19.0%</span><span style="font-size:14px;line-height:1.45;color:#A9A69D">end-to-end latency vs. ORA (LIBERO-Pro)</span></div><div style="background:#0A0A09;padding:18px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Saira',sans-serif;font-weight:800;font-style:italic;font-size:clamp(28px,7.5vw,38px);line-height:1;white-space:nowrap;color:#F4F2EC">−20.3%</span><span style="font-size:14px;line-height:1.45;color:#A9A69D">target output tokens</span></div><div style="background:#0A0A09;padding:18px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Saira',sans-serif;font-weight:800;font-style:italic;font-size:clamp(28px,7.5vw,38px);line-height:1;white-space:nowrap;color:#F4F2EC">151/240</span><span style="font-size:14px;line-height:1.45;color:#A9A69D">paired episodes faster than ORA</span></div><div style="background:#0A0A09;padding:18px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Saira',sans-serif;font-weight:800;font-style:italic;font-size:clamp(28px,7.5vw,38px);line-height:1;white-space:nowrap;color:#F4F2EC">87.9%</span><span style="font-size:14px;line-height:1.45;color:#A9A69D">success rate, vs. 82.1% for ORA</span></div></div>
     </div>
   </header>
+  <section id="intro" data-screen-label="Figure 1" style="max-width:1240px;margin:0 auto;padding:28px clamp(14px,4vw,24px) 0;display:flex;flex-direction:column;gap:0">
+    <div>{{ intro }}</div>
+
+  </section>
   <main style="max-width:1120px;margin:0 auto;padding:0 clamp(14px,4vw,24px);display:flex;flex-direction:column">
-    <section style="padding:18px 0 8px;display:flex;flex-direction:column;gap:20px">
-      <div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.08)"><div style="background:#0A0A09;padding:18px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Saira',sans-serif;font-weight:800;font-style:italic;font-size:38px;line-height:1;color:#FFC21A">−19.0%</span><span style="font-size:14px;line-height:1.45;color:#A9A69D">end-to-end latency vs. ORA (LIBERO-Pro)</span></div><div style="background:#0A0A09;padding:18px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Saira',sans-serif;font-weight:800;font-style:italic;font-size:38px;line-height:1;color:#F4F2EC">−20.3%</span><span style="font-size:14px;line-height:1.45;color:#A9A69D">target output tokens</span></div><div style="background:#0A0A09;padding:18px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Saira',sans-serif;font-weight:800;font-style:italic;font-size:38px;line-height:1;color:#F4F2EC">151/240</span><span style="font-size:14px;line-height:1.45;color:#A9A69D">paired episodes faster than ORA</span></div><div style="background:#0A0A09;padding:18px 20px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Saira',sans-serif;font-weight:800;font-style:italic;font-size:38px;line-height:1;color:#F4F2EC">87.9%</span><span style="font-size:14px;line-height:1.45;color:#A9A69D">success rate, vs. 82.1% for ORA</span></div></div>
-    </section>
     <section id="s1" style="padding:clamp(44px,8vw,72px) 0 8px;display:flex;flex-direction:column;gap:20px">
       <div data-reveal="1" style="display:flex;align-items:baseline;gap:14px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:14px"><span style="font-family:'Saira',sans-serif;font-weight:800;font-style:italic;font-size:24px;color:#FFC21A">01</span><h2 style="margin:0;font-weight:700;font-stretch:105%;font-size:clamp(26px,3.4vw,34px);letter-spacing:-0.015em;line-height:1.15;color:#F4F2EC;text-wrap:balance">Preliminary: Robot-Use Agents (RUAs)</h2></div>
       <p data-reveal="1" style="margin:0;font-size:clamp(16px,0.6vw + 13.5px,18px);line-height:1.7;color:#C4C1B8;text-wrap:pretty">Robot-use agents (RUAs) have emerged as a promising paradigm for robotic manipulation. Similar to coding agents and computer-use agents, an RUA lets a large language model (LLM) operate a robot through a ReAct-style loop: at each round, the LLM reads the current observation (e.g., camera images and robot states), reasons about the task, and calls a tool. The tools include read-only ones for perception and computation, such as object grounding and geometric calculation, as well as action tools that move the robot through low-level controllers. Unlike vision-language-action (VLA) models, which require large-scale robot-specific data, RUAs need no robot-specific training and inherit the strong generalization ability of LLMs; for example, ORA achieves 69.2% on RoboTwin and 81.4% on LIBERO-Pro in a zero-shot setting.</p>
@@ -1410,7 +1409,7 @@ function wireStation(THREE, scene, tl, hot, cx, labEl, M) {
   return { update, place, dispose() { orbLab.forEach(q => q.d.remove()); }, root, cx, keep };
 }
 
-function mountIntro3D(THREE, PP, el, labEl, getT, getNarrow, getVis) {
+function mountIntro3D(THREE, PP, el, labEl, getT, getNarrow, getVis, onCrop) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.setClearColor(0x0A0A09, 1);
@@ -1482,7 +1481,8 @@ function mountIntro3D(THREE, PP, el, labEl, getT, getNarrow, getVis) {
     }
   };
 
-  let raf, last = performance.now(), clock = 0;
+  let raf, last = performance.now(), clock = 0, lastVisH = -1;
+  const setVisH = v => { v = Math.round(v); if (onCrop && Math.abs(v - lastVisH) > 1) { lastVisH = v; onCrop(v); } };
   const loop = now => {
     raf = requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -1497,7 +1497,12 @@ function mountIntro3D(THREE, PP, el, labEl, getT, getNarrow, getVis) {
       cam.clearViewOffset(); cam.updateProjectionMatrix();
       if (composer) composer.render(); else renderer.render(scene, cam);
       stations.forEach(st => st.place(cam, W, H, 0, 0));
+      // crop the empty space above the orbs: visible height = H minus the px above the highest orb top
+      let top = H;
+      stations.forEach(st => st.keep.forEach(o => { o.getWorldPosition(kp); kp.y += 0.15; kp.project(cam); top = Math.min(top, (1 - kp.y) / 2 * H); }));
+      setVisH(H - Math.max(0, top - 6));
     } else {
+      setVisH(H);
       renderer.setScissorTest(true);
       const hh = H / 2;
       stations.forEach((s, i) => {
@@ -1514,7 +1519,7 @@ function mountIntro3D(THREE, PP, el, labEl, getT, getNarrow, getVis) {
 }
 
 function Intro({ speed }) {
-  const ref = React.useRef(), cv = React.useRef(), lab = React.useRef();
+  const ref = React.useRef(), cv = React.useRef(), lab = React.useRef(), vp = React.useRef();
   const vis = useVisible(ref, true); const visRef = React.useRef(true); visRef.current = vis;
   const rate = (speed || 1) * IFIG_RATE;
   const ck = useClock(IEND_ORA + 2.0 * IFIG_RATE, rate, vis, 'fig1', IEND_ORA);
@@ -1527,7 +1532,8 @@ function Intro({ speed }) {
     let dispose = null, dead = false;
     Promise.all([loadThree(), loadBloom()]).then(([THREE, PP]) => {
       if (dead || !cv.current) return;
-      try { dispose = mountIntro3D(THREE, PP, cv.current, lab.current, () => tRef.current, () => nRef.current, () => visRef.current); setMode('3d'); }
+      const onCrop = hv => { if (vp.current) vp.current.style.height = hv + 'px'; };
+      try { dispose = mountIntro3D(THREE, PP, cv.current, lab.current, () => tRef.current, () => nRef.current, () => visRef.current, onCrop); setMode('3d'); }
       catch (e) { console.warn(e); setMode('fail'); }
     }).catch(e => { console.warn(e); setMode('fail'); });
     return () => { dead = true; if (dispose) dispose(); };
@@ -1538,6 +1544,8 @@ function Intro({ speed }) {
   const big = c => ({ fontFamily: "'Saira', sans-serif", fontWeight: 800, fontStyle: 'italic', fontSize: narrow ? 18 : 21, lineHeight: 1, color: c, fontVariantNumeric: 'tabular-nums' });
 
   const specFlash = fig1Flash(L);
+  const tagBase = { fontFamily: "'Saira', sans-serif", fontWeight: 800, fontStyle: 'italic', fontSize: narrow ? 17 : 21, lineHeight: 1.1, padding: '2px 12px', color: '#EDEAE2', border: '1px solid rgba(237,234,226,0.55)', background: narrow ? 'rgba(10,10,9,0.7)' : 'transparent' };
+  const tagSpec = { fontFamily: "'Saira', sans-serif", fontWeight: 800, fontStyle: 'italic', fontSize: narrow ? 17 : 21, lineHeight: 1.1, padding: '2px 12px', background: Y, color: INK };
   const oraWaitingAlert = L >= 100.28 && L < 127.9;
 
   const col = (tl, hot) => {
@@ -1586,17 +1594,10 @@ function Intro({ speed }) {
   };
 
   return h('div', { ref, 'data-fig': 'fig1', style: { position: 'relative', border: '1px solid rgba(255,255,255,0.09)', background: '#0A0A09', overflow: 'hidden', display: 'flex', flexDirection: 'column' } },
-    // Interactive scrubber bar
-    h('div', { style: { padding: '9px 14px 7px', borderBottom: '1px solid rgba(255,255,255,0.07)', background: '#0C0C0A' } },
-      h(ScrubBar, {
-        title: 'REAL EPISODE · LIBERO-PRO',
-        t: L, end: IEND_ORA, specEnd: IEND_SPEC, rateLabel: IFIG_RATE + '×',
-        playing: ck.playing, onToggle: ck.toggle, onReset: () => ck.seek(0), onSeek: ck.seek,
-      })),
     // Scoreboard header row
     h('div', { style: { position: 'relative', display: 'grid', gridTemplateColumns: narrow ? 'minmax(0,1fr)' : 'minmax(0,1fr) auto minmax(0,1fr)', alignItems: 'center', gap: 10, padding: '10px 14px 6px' } },
-      h('div', { style: { display: 'flex', alignItems: 'center', gap: 10, justifySelf: narrow ? 'start' : 'center', flexWrap: 'wrap' } },
-        h('span', { style: { fontFamily: "'Saira', sans-serif", fontWeight: 800, fontStyle: 'italic', fontSize: narrow ? 17 : 21, lineHeight: 1.1, padding: '2px 12px', color: '#EDEAE2', border: '1px solid rgba(237,234,226,0.55)' } }, 'Baseline')),
+      narrow ? null : h('div', { style: { display: 'flex', alignItems: 'center', gap: 10, justifySelf: 'center', flexWrap: 'wrap' } },
+        h('span', { style: tagBase }, 'Baseline')),
       h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, padding: '4px 14px', border: '1px solid rgba(255,255,255,0.12)', background: '#0D0D0B' } },
         h('span', { style: mono(9, '#8F8C83', { letterSpacing: '0.09em' }) }, 'EPISODE TIME'),
         h('div', { style: { display: 'flex', gap: 8, alignItems: 'baseline', flexWrap: 'wrap', justifyContent: 'center' } },
@@ -1605,13 +1606,17 @@ function Intro({ speed }) {
           h('span', { style: big(Y) }, '112.1s'),
           h('span', { style: mono(10.5, INK, { background: Y, padding: '1px 6px', fontWeight: 700 }) }, '2.00× faster')),
         h('span', { style: mono(9.5, '#A9A69D') }, '“Pick the chocolate pudding and place it in the basket”')),
-      h('div', { style: { display: 'flex', alignItems: 'center', gap: 10, justifySelf: narrow ? 'start' : 'center', flexWrap: 'wrap' } },
-        h('span', { style: { fontFamily: "'Saira', sans-serif", fontWeight: 800, fontStyle: 'italic', fontSize: narrow ? 17 : 21, lineHeight: 1.1, padding: '2px 12px', background: Y, color: INK } }, 'SpecRUA'))),
+      narrow ? null : h('div', { style: { display: 'flex', alignItems: 'center', gap: 10, justifySelf: 'center', flexWrap: 'wrap' } },
+        h('span', { style: tagSpec }, 'SpecRUA'))),
     // 3D Viewport
-    h('div', { style: { position: 'relative', height: narrow ? 420 : 'clamp(260px, min(28vw, 41vh), 375px)' } },
-      h('div', { ref: cv, style: { position: 'absolute', inset: 0 } }),
-      h('div', { ref: lab, style: { position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' } }),
+    // Viewport clips the top of the (taller) render area; the crop is set from the 3D scene so the top edge sits just above the TARGET LLM orb
+    h('div', { ref: vp, style: { position: 'relative', overflow: 'hidden', height: narrow ? 420 : 'clamp(260px, min(28vw, 41vh), 375px)' } },
+      h('div', { ref: cv, style: { position: 'absolute', left: 0, right: 0, bottom: 0, height: narrow ? 420 : 'clamp(260px, min(28vw, 41vh), 375px)' } }),
+      h('div', { ref: lab, style: { position: 'absolute', left: 0, right: 0, bottom: 0, height: narrow ? 420 : 'clamp(260px, min(28vw, 41vh), 375px)', pointerEvents: 'none', overflow: 'hidden' } }),
       mode === 'loading' ? h('div', { style: Object.assign(mono(11, MU), { position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }) }, 'loading 3D scene…') : null,
+      // narrow: label each stacked 3D view at its top-right corner
+      narrow ? h('span', { style: Object.assign({ position: 'absolute', right: 12, top: 10, zIndex: 3, pointerEvents: 'none' }, tagBase) }, 'Baseline') : null,
+      narrow ? h('span', { style: Object.assign({ position: 'absolute', right: 12, top: 'calc(50% + 10px)', zIndex: 3, pointerEvents: 'none' }, tagSpec) }, 'SpecRUA') : null,
       narrow ? h('div', { style: { position: 'absolute', left: 0, right: 0, top: '50%', height: 1, background: 'rgba(255,255,255,0.1)' } })
         : h('div', { style: { position: 'absolute', top: 12, bottom: 12, left: '50%', width: 1, background: 'linear-gradient(rgba(255,255,255,0), rgba(255,255,255,0.14), rgba(255,255,255,0))' } }),
       // Dramatic status pills positioned cleanly at bottom corners of 3D viewport (never colliding with orbs!)
